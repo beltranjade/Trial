@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermodynamics – Mechanical Engineering</title>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #1c2330;
+      --border: #30363d;
+      --accent: #f97316;
+      --accent2: #3b82f6;
+      --accent3: #10b981;
+      --accent4: #a855f7;
+      --accent5: #ef4444;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --sidebar-w: 280px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+    }
+
+    /* ── SIDEBAR ── */
+    #sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0; left: 0;
+      overflow-y: auto;
+      z-index: 100;
+    }
+    .sidebar-header {
+      padding: 20px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+      background: var(--surface);
+    }
+    .sidebar-header h2 {
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .sidebar-header p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    #sidebar nav { padding: 8px 0 20px; }
+    #sidebar nav a {
+      display: block;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all .15s;
+      border-left: 3px solid transparent;
+    }
+    #sidebar nav a:hover, #sidebar nav a.active {
+      color: var(--text);
+      background: rgba(249,115,22,0.08);
+      border-left-color: var(--accent);
+    }
+    #sidebar nav .nav-section {
+      padding: 10px 16px 4px;
+      font-size: 0.68rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    /* ── MAIN ── */
+    main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 0 0 80px;
+    }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(135deg, #1a1040 0%, #0d1a2e 50%, #0d1117 100%);
+      padding: 60px 48px 50px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,.15) 0%, transparent 70%);
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #f97316, #fb923c, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid;
+    }
+    .badge-orange { color: var(--accent); border-color: rgba(249,115,22,.4); background: rgba(249,115,22,.08); }
+    .badge-blue   { color: var(--accent2); border-color: rgba(59,130,246,.4); background: rgba(59,130,246,.08); }
+    .badge-green  { color: var(--accent3); border-color: rgba(16,185,129,.4); background: rgba(16,185,129,.08); }
+    .badge-purple { color: var(--accent4); border-color: rgba(168,85,247,.4); background: rgba(168,85,247,.08); }
+
+    /* content */
+    .content { padding: 0 48px; }
+    section { padding-top: 56px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .icon-orange { background: rgba(249,115,22,.15); }
+    .icon-blue   { background: rgba(59,130,246,.15); }
+    .icon-green  { background: rgba(16,185,129,.15); }
+    .icon-purple { background: rgba(168,85,247,.15); }
+    .icon-red    { background: rgba(239,68,68,.15); }
+    .icon-teal   { background: rgba(20,184,166,.15); }
+    .icon-yellow { background: rgba(234,179,8,.15); }
+    .icon-pink   { background: rgba(236,72,153,.15); }
+
+    .section-title h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover {
+      border-color: rgba(249,115,22,.4);
+      transform: translateY(-2px);
+    }
+    .card h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* formula blocks */
+    .formula-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 10px 0;
+    }
+    .formula-box.blue   { border-left-color: var(--accent2); }
+    .formula-box.green  { border-left-color: var(--accent3); }
+    .formula-box.purple { border-left-color: var(--accent4); }
+    .formula-box.red    { border-left-color: var(--accent5); }
+    .formula-box.teal   { border-left-color: #14b8a6; }
+    .formula-box.yellow { border-left-color: #eab308; }
+    .formula-box.pink   { border-left-color: #ec4899; }
+
+    .formula-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 6px;
+    }
+    .formula-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* table */
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th {
+      background: var(--surface2);
+      color: var(--accent);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      border-bottom: 2px solid var(--border);
+    }
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+    tr:hover td { background: rgba(255,255,255,.03); }
+    td.mono { font-family: 'Courier New', monospace; font-size: 0.82rem; color: #79c0ff; }
+
+    /* concept list */
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .concept-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+    .concept-list li strong { color: var(--accent); }
+
+    /* law block */
+    .law-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .law-number {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .law-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .law-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    /* cycle diagram */
+    .cycle-steps {
+      display: flex;
+      gap: 0;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .cycle-step {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+    }
+    .cycle-step .cs-num {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .cycle-step .cs-name { font-size: 0.82rem; font-weight: 600; }
+    .cycle-arrow {
+      color: var(--accent);
+      font-size: 1.2rem;
+      padding: 0 4px;
+    }
+
+    /* note box */
+    .note {
+      background: rgba(59,130,246,.07);
+      border: 1px solid rgba(59,130,246,.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.83rem;
+      color: #93c5fd;
+      line-height: 1.5;
+      margin: 12px 0;
+    }
+    .warning {
+      background: rgba(249,115,22,.07);
+      border: 1px solid rgba(249,115,22,.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.83rem;
+      color: #fdba74;
+      line-height: 1.5;
+      margin: 12px 0;
+    }
+
+    /* scroll top btn */
+    #toTop {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      width: 42px; height: 42px;
+      background: var(--accent);
+      color: white;
+      border: none; cursor: pointer;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 15px rgba(249,115,22,.4);
+      z-index: 200;
+      transition: transform .2s;
+    }
+    #toTop:hover { transform: scale(1.1); }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      #sidebar { width: 220px; }
+      main { margin-left: 220px; }
+      .hero, .content { padding-left: 24px; padding-right: 24px; }
+    }
+    @media (max-width: 640px) {
+      #sidebar { display: none; }
+      main { margin-left: 0; }
+    }
+
+    /* MathJax override */
+    .MJX-TEX { color: #f0f6fc !important; }
+    mjx-container { color: #f0f6fc; }
+
+    h4 { font-size: 0.95rem; color: var(--text); margin: 18px 0 8px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside id="sidebar">
+  <div class="sidebar-header">
+    <h2>Thermodynamics</h2>
+    <p>Mechanical Engineering</p>
+  </div>
+  <nav>
+    <div class="nav-section">Foundations</div>
+    <a href="#basics">Basic Concepts</a>
+    <a href="#properties">Thermodynamic Properties</a>
+    <a href="#laws">Laws of Thermodynamics</a>
+
+    <div class="nav-section">Work & Energy</div>
+    <a href="#work">Work &amp; Heat</a>
+    <a href="#first-law">1st Law – Closed Systems</a>
+    <a href="#open-systems">1st Law – Open Systems</a>
+
+    <div class="nav-section">2nd Law & Entropy</div>
+    <a href="#second-law">Second Law</a>
+    <a href="#entropy">Entropy</a>
+    <a href="#exergy">Exergy &amp; Availability</a>
+
+    <div class="nav-section">Substances</div>
+    <a href="#pure-substance">Pure Substances</a>
+    <a href="#ideal-gas">Ideal &amp; Real Gases</a>
+    <a href="#mixtures">Gas Mixtures</a>
+
+    <div class="nav-section">Cycles</div>
+    <a href="#carnot">Carnot Cycle</a>
+    <a href="#rankine">Rankine Cycle</a>
+    <a href="#brayton">Brayton Cycle</a>
+    <a href="#otto">Otto Cycle</a>
+    <a href="#diesel">Diesel Cycle</a>
+    <a href="#refrigeration">Refrigeration</a>
+    <a href="#other-cycles">Other Cycles</a>
+
+    <div class="nav-section">Advanced</div>
+    <a href="#psychrometrics">Psychrometrics</a>
+    <a href="#combustion">Combustion</a>
+    <a href="#heat-transfer">Heat Transfer Intro</a>
+    <a href="#tables">Key Tables &amp; Constants</a>
+  </nav>
+</aside>
+
+<!-- ══════════ MAIN ══════════ -->
+<main>
+  <div class="hero">
+    <h1>Thermodynamics<br>for Mechanical Engineering</h1>
+    <p>A complete reference covering all concepts, laws, formulas, and cycles — from foundations to advanced applications.</p>
+    <div class="hero-badges">
+      <span class="badge badge-orange">All 4 Laws</span>
+      <span class="badge badge-blue">100+ Formulas</span>
+      <span class="badge badge-green">8 Major Cycles</span>
+      <span class="badge badge-purple">Heat Transfer</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 1 — BASIC CONCEPTS
+    ═══════════════════════════════════════════ -->
+    <section id="basics">
+      <div class="section-title">
+        <div class="section-icon icon-orange">🔬</div>
+        <h2>Basic Concepts &amp; Definitions</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>System Types</h3>
+          <p><strong style="color:#f97316">Closed System:</strong> Fixed mass; energy (but not mass) crosses boundary.<br><br>
+          <strong style="color:#3b82f6">Open System (Control Volume):</strong> Both mass and energy cross boundary.<br><br>
+          <strong style="color:#10b981">Isolated System:</strong> Neither mass nor energy crosses boundary.</p>
+        </div>
+        <div class="card">
+          <h3>State &amp; Processes</h3>
+          <p><strong style="color:#f97316">State:</strong> Condition described by properties (P, T, v, u…).<br><br>
+          <strong style="color:#3b82f6">Process:</strong> Change from one state to another.<br><br>
+          <strong style="color:#10b981">Cycle:</strong> Series of processes returning to the initial state.</p>
+        </div>
+        <div class="card">
+          <h3>Process Types</h3>
+          <p>
+          <strong style="color:#f97316">Isothermal:</strong> T = const<br>
+          <strong style="color:#3b82f6">Isobaric:</strong> P = const<br>
+          <strong style="color:#10b981">Isochoric:</strong> v = const<br>
+          <strong style="color:#a855f7">Adiabatic:</strong> Q = 0<br>
+          <strong style="color:#ef4444">Isentropic:</strong> s = const (reversible adiabatic)<br>
+          <strong style="color:#eab308">Polytropic:</strong> Pv<sup>n</sup> = const</p>
+        </div>
+        <div class="card">
+          <h3>Equilibrium</h3>
+          <p><strong style="color:#f97316">Thermal:</strong> No temperature gradient.<br><br>
+          <strong style="color:#3b82f6">Mechanical:</strong> No pressure gradient (no unbalanced force).<br><br>
+          <strong style="color:#10b981">Chemical:</strong> No chemical reaction or diffusion tendency.<br><br>
+          <strong style="color:#a855f7">Phase:</strong> No phase change tendency.</p>
+        </div>
+        <div class="card">
+          <h3>Intensive vs Extensive</h3>
+          <p><strong style="color:#f97316">Intensive properties</strong> are independent of mass: T, P, ρ, v, u, h, s…<br><br>
+          <strong style="color:#3b82f6">Extensive properties</strong> depend on mass: V, U, H, S, m…<br><br>
+          Specific (lowercase) = Extensive / mass.</p>
+        </div>
+        <div class="card">
+          <h3>Quasi-Static Process</h3>
+          <p>A process that proceeds so slowly that the system remains in thermodynamic equilibrium at all times. Used to derive work formulas. Real processes are approximated as quasi-static.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 2 — PROPERTIES
+    ═══════════════════════════════════════════ -->
+    <section id="properties">
+      <div class="section-title">
+        <div class="section-icon icon-blue">📐</div>
+        <h2>Thermodynamic Properties</h2>
+      </div>
+
+      <h4>Pressure Relations</h4>
+      <div class="formula-box">
+        <div class="formula-label">Absolute Pressure</div>
+        $$P_{abs} = P_{gauge} + P_{atm}$$
+        <div class="formula-desc">P<sub>atm</sub> = 101.325 kPa at sea level</div>
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Hydrostatic Pressure</div>
+        $$P = \rho g h$$
+        <div class="formula-desc">ρ = density (kg/m³), g = 9.81 m/s², h = height (m)</div>
+      </div>
+
+      <h4>Temperature Conversions</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Conversion</th><th>Formula</th></tr>
+          <tr><td>Celsius → Kelvin</td><td class="mono">T(K) = T(°C) + 273.15</td></tr>
+          <tr><td>Fahrenheit → Rankine</td><td class="mono">T(R) = T(°F) + 459.67</td></tr>
+          <tr><td>Celsius → Fahrenheit</td><td class="mono">T(°F) = 9/5 × T(°C) + 32</td></tr>
+          <tr><td>Kelvin → Rankine</td><td class="mono">T(R) = 1.8 × T(K)</td></tr>
+        </table>
+      </div>
+
+      <h4>Specific Volume, Density &amp; Specific Gravity</h4>
+      <div class="formula-box green">
+        <div class="formula-label">Specific Volume</div>
+        $$v = \frac{V}{m} \quad \text{(m}^3\text{/kg)}$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Density</div>
+        $$\rho = \frac{m}{V} = \frac{1}{v} \quad \text{(kg/m}^3\text{)}$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Specific Gravity</div>
+        $$SG = \frac{\rho}{\rho_{water}} \quad (\rho_{water} = 1000 \text{ kg/m}^3)$$
+      </div>
+
+      <h4>Specific Heats</h4>
+      <div class="formula-box purple">
+        <div class="formula-label">Constant Volume Specific Heat</div>
+        $$c_v = \left(\frac{\partial u}{\partial T}\right)_v$$
+      </div>
+      <div class="formula-box purple">
+        <div class="formula-label">Constant Pressure Specific Heat</div>
+        $$c_p = \left(\frac{\partial h}{\partial T}\right)_P$$
+      </div>
+      <div class="formula-box purple">
+        <div class="formula-label">Specific Heat Ratio (Ideal Gas)</div>
+        $$k = \gamma = \frac{c_p}{c_v}, \quad c_p - c_v = R$$
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Gas</th><th>c<sub>p</sub> (kJ/kg·K)</th><th>c<sub>v</sub> (kJ/kg·K)</th><th>k = c<sub>p</sub>/c<sub>v</sub></th><th>R (kJ/kg·K)</th></tr>
+          <tr><td>Air</td><td>1.005</td><td>0.718</td><td>1.400</td><td>0.287</td></tr>
+          <tr><td>Nitrogen (N₂)</td><td>1.039</td><td>0.743</td><td>1.400</td><td>0.297</td></tr>
+          <tr><td>Oxygen (O₂)</td><td>0.918</td><td>0.658</td><td>1.395</td><td>0.260</td></tr>
+          <tr><td>CO₂</td><td>0.846</td><td>0.657</td><td>1.289</td><td>0.189</td></tr>
+          <tr><td>H₂</td><td>14.307</td><td>10.183</td><td>1.405</td><td>4.124</td></tr>
+          <tr><td>Steam (H₂O vap.)</td><td>1.872</td><td>1.411</td><td>1.327</td><td>0.462</td></tr>
+          <tr><td>Helium</td><td>5.193</td><td>3.116</td><td>1.667</td><td>2.077</td></tr>
+          <tr><td>Argon</td><td>0.520</td><td>0.312</td><td>1.667</td><td>0.208</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 3 — LAWS
+    ═══════════════════════════════════════════ -->
+    <section id="laws">
+      <div class="section-title">
+        <div class="section-icon icon-orange">⚖️</div>
+        <h2>Laws of Thermodynamics</h2>
+      </div>
+
+      <div class="law-card">
+        <span class="law-number" style="background:rgba(234,179,8,.15);color:#eab308;">Zeroth Law</span>
+        <h3>Thermal Equilibrium &amp; Temperature</h3>
+        <p>If body A is in thermal equilibrium with body C, and body B is also in thermal equilibrium with body C, then A and B are in thermal equilibrium with each other. This law defines temperature as a measurable property.</p>
+        <div class="formula-box yellow" style="margin-top:12px;">
+          <div class="formula-label">Statement</div>
+          $$\text{If } T_A = T_C \text{ and } T_B = T_C \implies T_A = T_B$$
+        </div>
+      </div>
+
+      <div class="law-card">
+        <span class="law-number" style="background:rgba(249,115,22,.15);color:#f97316;">First Law</span>
+        <h3>Conservation of Energy</h3>
+        <p>Energy cannot be created or destroyed; it can only change form. The total energy of an isolated system remains constant.</p>
+        <div class="formula-box" style="margin-top:12px;">
+          <div class="formula-label">Closed System (cycle)</div>
+          $$\oint \delta Q = \oint \delta W$$
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">Closed System (process)</div>
+          $$Q - W = \Delta U = m(u_2 - u_1)$$
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">Rate Form</div>
+          $$\dot{Q} - \dot{W} = \frac{dE_{sys}}{dt}$$
+        </div>
+      </div>
+
+      <div class="law-card">
+        <span class="law-number" style="background:rgba(59,130,246,.15);color:#3b82f6;">Second Law</span>
+        <h3>Direction of Processes &amp; Entropy</h3>
+        <p>Heat flows spontaneously from hot to cold. No heat engine can be 100% efficient. Entropy of the universe always increases for irreversible processes.</p>
+        <div class="formula-box blue" style="margin-top:12px;">
+          <div class="formula-label">Kelvin-Planck Statement</div>
+          <p style="font-size:0.85rem;color:#93c5fd;">No heat engine operating in a cycle can convert all heat to work from a single thermal reservoir.</p>
+        </div>
+        <div class="formula-box blue">
+          <div class="formula-label">Clausius Statement</div>
+          <p style="font-size:0.85rem;color:#93c5fd;">No device can transfer heat from a cold body to a hot body without external work input.</p>
+        </div>
+        <div class="formula-box blue">
+          <div class="formula-label">Entropy (Clausius Inequality)</div>
+          $$\oint \frac{\delta Q}{T} \leq 0 \quad \text{(= 0 reversible, < 0 irreversible)}$$
+        </div>
+      </div>
+
+      <div class="law-card">
+        <span class="law-number" style="background:rgba(16,185,129,.15);color:#10b981;">Third Law</span>
+        <h3>Absolute Zero &amp; Entropy</h3>
+        <p>The entropy of a perfect crystalline substance at absolute zero temperature is zero. This provides an absolute reference for entropy calculations.</p>
+        <div class="formula-box green" style="margin-top:12px;">
+          <div class="formula-label">Statement</div>
+          $$S \to 0 \text{ as } T \to 0 \text{ K}$$
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 4 — WORK & HEAT
+    ═══════════════════════════════════════════ -->
+    <section id="work">
+      <div class="section-title">
+        <div class="section-icon icon-green">⚡</div>
+        <h2>Work &amp; Heat</h2>
+      </div>
+
+      <h4>Boundary (PdV) Work</h4>
+      <div class="formula-box">
+        <div class="formula-label">General Boundary Work</div>
+        $$W_b = \int_1^2 P \, dV$$
+      </div>
+
+      <h4>Work for Specific Processes</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Process</th><th>Condition</th><th>Work Formula</th></tr>
+          <tr><td>Isobaric</td><td>P = const</td><td class="mono">W = P(V₂ − V₁) = mR(T₂ − T₁)</td></tr>
+          <tr><td>Isochoric</td><td>V = const</td><td class="mono">W = 0</td></tr>
+          <tr><td>Isothermal (ideal gas)</td><td>T = const</td><td class="mono">W = mRT ln(V₂/V₁) = P₁V₁ ln(V₂/V₁)</td></tr>
+          <tr><td>Adiabatic (isentropic)</td><td>PVᵏ = const</td><td class="mono">W = (P₁V₁ − P₂V₂)/(k−1)</td></tr>
+          <tr><td>Polytropic</td><td>PVⁿ = const</td><td class="mono">W = (P₁V₁ − P₂V₂)/(n−1) , n ≠ 1</td></tr>
+          <tr><td>Free expansion</td><td>Vacuum</td><td class="mono">W = 0</td></tr>
+        </table>
+      </div>
+
+      <h4>Polytropic Process Relations</h4>
+      <div class="formula-box">
+        <div class="formula-label">Polytropic Process</div>
+        $$Pv^n = \text{const} \implies \frac{T_2}{T_1} = \left(\frac{v_1}{v_2}\right)^{n-1} = \left(\frac{P_2}{P_1}\right)^{\frac{n-1}{n}}$$
+      </div>
+      <div class="note">
+        n = 0 → Isobaric &nbsp;|&nbsp; n = 1 → Isothermal &nbsp;|&nbsp; n = k → Isentropic &nbsp;|&nbsp; n = ∞ → Isochoric
+      </div>
+
+      <h4>Other Work Forms</h4>
+      <div class="formula-box blue">
+        <div class="formula-label">Shaft Work</div>
+        $$\dot{W}_{shaft} = T_{torque} \cdot \omega = 2\pi \dot{n} T_{torque}$$
+        <div class="formula-desc">ω = angular velocity (rad/s), ṅ = rotational speed (rev/s)</div>
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Spring Work</div>
+        $$W_{spring} = \frac{1}{2}k_s(x_2^2 - x_1^2)$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Electrical Work</div>
+        $$W_e = V \cdot I \cdot \Delta t \quad \text{(V = voltage, I = current)}$$
+      </div>
+
+      <h4>Heat Transfer</h4>
+      <div class="formula-box green">
+        <div class="formula-label">Sensible Heat</div>
+        $$Q = mc\Delta T$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Latent Heat (Phase Change)</div>
+        $$Q = m \cdot h_{fg} \quad \text{(h}_{fg}\text{ = latent heat of vaporization)}$$
+        <div class="formula-desc">For water at 100°C: h<sub>fg</sub> = 2256.9 kJ/kg</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 5 — FIRST LAW CLOSED
+    ═══════════════════════════════════════════ -->
+    <section id="first-law">
+      <div class="section-title">
+        <div class="section-icon icon-orange">🔋</div>
+        <h2>First Law — Closed Systems</h2>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Energy Balance</div>
+        $$Q - W = \Delta U + \Delta KE + \Delta PE$$
+        $$Q - W = m(u_2 - u_1) + \frac{m(V_2^2 - V_1^2)}{2} + mg(z_2 - z_1)$$
+      </div>
+      <div class="note">For stationary systems: ΔKE = ΔPE = 0 → Q − W = ΔU</div>
+
+      <h4>Internal Energy Changes (Ideal Gas)</h4>
+      <div class="formula-box">
+        <div class="formula-label">Change in Internal Energy</div>
+        $$\Delta u = c_v \Delta T = c_v(T_2 - T_1)$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Change in Enthalpy</div>
+        $$\Delta h = c_p \Delta T = c_p(T_2 - T_1)$$
+      </div>
+
+      <h4>Enthalpy</h4>
+      <div class="formula-box blue">
+        <div class="formula-label">Definition</div>
+        $$h = u + Pv \quad \Rightarrow \quad H = U + PV$$
+      </div>
+
+      <h4>Isochoric Process (Const. Volume) Heating</h4>
+      <div class="formula-box green">
+        $$Q_v = mc_v(T_2 - T_1), \quad W_b = 0$$
+        $$\Delta U = Q_v$$
+      </div>
+
+      <h4>Isobaric Process (Const. Pressure) Heating</h4>
+      <div class="formula-box green">
+        $$Q_P = mc_p(T_2 - T_1) = \Delta H$$
+        $$W_b = P(V_2 - V_1) = mR(T_2 - T_1)$$
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 6 — FIRST LAW OPEN SYSTEMS
+    ═══════════════════════════════════════════ -->
+    <section id="open-systems">
+      <div class="section-title">
+        <div class="section-icon icon-blue">🔄</div>
+        <h2>First Law — Open Systems (Control Volume)</h2>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Steady-State Energy Equation (SFEE)</div>
+        $$\dot{Q} - \dot{W}_s = \dot{m}\left[(h_2 - h_1) + \frac{V_2^2 - V_1^2}{2} + g(z_2 - z_1)\right]$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Per unit mass (steady, single stream)</div>
+        $$q - w_s = (h_2 - h_1) + \frac{V_2^2 - V_1^2}{2} + g(z_2 - z_1)$$
+      </div>
+
+      <h4>Mass Balance (Continuity)</h4>
+      <div class="formula-box blue">
+        $$\sum \dot{m}_{in} = \sum \dot{m}_{out} \quad \text{(steady state)}$$
+        $$\dot{m} = \rho A V = \frac{AV}{v}$$
+      </div>
+
+      <h4>Device Applications</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Device</th><th>Assumptions</th><th>Simplified Energy Equation</th></tr>
+          <tr><td>Turbine</td><td>Adiabatic (Q=0), ΔKE≈0, ΔPE≈0</td><td class="mono">ẇ<sub>out</sub> = ṁ(h₁ − h₂)</td></tr>
+          <tr><td>Compressor / Pump</td><td>Adiabatic (Q=0), ΔKE≈0, ΔPE≈0</td><td class="mono">ẇ<sub>in</sub> = ṁ(h₂ − h₁)</td></tr>
+          <tr><td>Nozzle</td><td>Q=0, W=0, ΔPE≈0</td><td class="mono">V₂² = V₁² + 2(h₁ − h₂)</td></tr>
+          <tr><td>Diffuser</td><td>Q=0, W=0, ΔPE≈0</td><td class="mono">h₁ + V₁²/2 = h₂ + V₂²/2</td></tr>
+          <tr><td>Heat Exchanger</td><td>W=0, ΔKE≈0, ΔPE≈0, adiabatic outer wall</td><td class="mono">ṁ<sub>h</sub>(h<sub>h,in</sub>−h<sub>h,out</sub>) = ṁ<sub>c</sub>(h<sub>c,out</sub>−h<sub>c,in</sub>)</td></tr>
+          <tr><td>Throttling Valve</td><td>Q=0, W=0, ΔKE≈0, ΔPE≈0</td><td class="mono">h₁ = h₂ (isenthalpic)</td></tr>
+          <tr><td>Boiler/Condenser</td><td>W=0, ΔKE≈0, ΔPE≈0</td><td class="mono">q = h₂ − h₁</td></tr>
+        </table>
+      </div>
+
+      <h4>Isentropic Efficiencies</h4>
+      <div class="formula-box purple">
+        <div class="formula-label">Turbine Isentropic Efficiency</div>
+        $$\eta_T = \frac{w_{actual}}{w_{isentropic}} = \frac{h_1 - h_2}{h_1 - h_{2s}}$$
+      </div>
+      <div class="formula-box purple">
+        <div class="formula-label">Compressor / Pump Isentropic Efficiency</div>
+        $$\eta_C = \frac{w_{isentropic}}{w_{actual}} = \frac{h_{2s} - h_1}{h_2 - h_1}$$
+      </div>
+      <div class="formula-box purple">
+        <div class="formula-label">Nozzle Isentropic Efficiency</div>
+        $$\eta_N = \frac{V_2^2}{V_{2s}^2} = \frac{h_1 - h_2}{h_1 - h_{2s}}$$
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 7 — SECOND LAW
+    ═══════════════════════════════════════════ -->
+    <section id="second-law">
+      <div class="section-title">
+        <div class="section-icon icon-red">🌡️</div>
+        <h2>Second Law &amp; Heat Engines</h2>
+      </div>
+
+      <h4>Thermal Efficiency of Heat Engine</h4>
+      <div class="formula-box">
+        <div class="formula-label">Thermal Efficiency</div>
+        $$\eta_{th} = \frac{W_{net}}{Q_H} = 1 - \frac{Q_L}{Q_H} = \frac{Q_H - Q_L}{Q_H}$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Energy Balance on Heat Engine</div>
+        $$W_{net} = Q_H - Q_L$$
+      </div>
+
+      <h4>Refrigerator &amp; Heat Pump COP</h4>
+      <div class="formula-box blue">
+        <div class="formula-label">Refrigerator COP</div>
+        $$COP_R = \frac{Q_L}{W_{net,in}} = \frac{Q_L}{Q_H - Q_L}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Heat Pump COP</div>
+        $$COP_{HP} = \frac{Q_H}{W_{net,in}} = \frac{Q_H}{Q_H - Q_L} = COP_R + 1$$
+      </div>
+
+      <h4>Carnot Efficiency (Maximum Possible)</h4>
+      <div class="formula-box green">
+        <div class="formula-label">Carnot Heat Engine Efficiency</div>
+        $$\eta_{Carnot} = 1 - \frac{T_L}{T_H} \quad \text{(T in Kelvin!)}$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Carnot COP — Refrigerator</div>
+        $$COP_{R,Carnot} = \frac{T_L}{T_H - T_L}$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Carnot COP — Heat Pump</div>
+        $$COP_{HP,Carnot} = \frac{T_H}{T_H - T_L}$$
+      </div>
+      <div class="warning">All temperatures MUST be in Kelvin (K) or Rankine (R) for these formulas.</div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 8 — ENTROPY
+    ═══════════════════════════════════════════ -->
+    <section id="entropy">
+      <div class="section-title">
+        <div class="section-icon icon-purple">∫</div>
+        <h2>Entropy</h2>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Definition of Entropy Change</div>
+        $$dS = \frac{\delta Q_{rev}}{T} \implies \Delta S = \int_1^2 \frac{\delta Q}{T}$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Entropy Generation (Irreversibility)</div>
+        $$\Delta S_{total} = \Delta S_{sys} + \Delta S_{surr} \geq 0$$
+        $$S_{gen} \geq 0 \quad \text{(= 0 reversible; > 0 irreversible)}$$
+      </div>
+
+      <h4>Entropy Change — Ideal Gases</h4>
+      <div class="formula-box blue">
+        <div class="formula-label">Using c<sub>v</sub> and c<sub>p</sub></div>
+        $$\Delta s = c_v \ln\frac{T_2}{T_1} + R\ln\frac{v_2}{v_1}$$
+        $$\Delta s = c_p \ln\frac{T_2}{T_1} - R\ln\frac{P_2}{P_1}$$
+      </div>
+
+      <h4>Entropy Change — Pure Substances</h4>
+      <div class="formula-box green">
+        $$\Delta s = s_2 - s_1 \quad \text{(read from tables)}$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Two-Phase Mixture</div>
+        $$s = s_f + x \cdot s_{fg} \quad (x = \text{quality})$$
+      </div>
+
+      <h4>Isentropic Relations for Ideal Gas</h4>
+      <div class="formula-box purple">
+        $$\frac{T_2}{T_1} = \left(\frac{P_2}{P_1}\right)^{\frac{k-1}{k}} = \left(\frac{v_1}{v_2}\right)^{k-1}$$
+      </div>
+      <div class="formula-box purple">
+        $$P_1 v_1^k = P_2 v_2^k$$
+      </div>
+
+      <h4>Gibbs Equations (T-ds relations)</h4>
+      <div class="formula-box">
+        <div class="formula-label">First Gibbs Equation</div>
+        $$T \, ds = du + P \, dv$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Second Gibbs Equation</div>
+        $$T \, ds = dh - v \, dP$$
+      </div>
+
+      <h4>Reversible Work &amp; Irreversibility</h4>
+      <div class="formula-box red">
+        <div class="formula-label">Irreversibility (Lost Work)</div>
+        $$I = W_{rev} - W_{actual} = T_0 \cdot S_{gen} \geq 0$$
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 9 — EXERGY
+    ═══════════════════════════════════════════ -->
+    <section id="exergy">
+      <div class="section-title">
+        <div class="section-icon icon-teal">💎</div>
+        <h2>Exergy &amp; Availability</h2>
+      </div>
+
+      <div class="card-grid" style="margin-bottom:16px;">
+        <div class="card">
+          <h3>What is Exergy?</h3>
+          <p>The maximum useful work obtainable from a system as it comes to equilibrium with the environment (dead state). Exergy is destroyed by irreversibilities.</p>
+        </div>
+        <div class="card">
+          <h3>Dead State</h3>
+          <p>The state at which the system is in thermal and mechanical equilibrium with the environment: T₀, P₀. No further work can be extracted.</p>
+        </div>
+      </div>
+
+      <div class="formula-box teal">
+        <div class="formula-label">Closed System Exergy</div>
+        $$\Phi = (u - u_0) + P_0(v - v_0) - T_0(s - s_0) + \frac{V^2}{2} + gz$$
+      </div>
+      <div class="formula-box teal">
+        <div class="formula-label">Flow Exergy (Open System)</div>
+        $$\psi = (h - h_0) - T_0(s - s_0) + \frac{V^2}{2} + gz$$
+      </div>
+      <div class="formula-box teal">
+        <div class="formula-label">Exergy Destruction (Irreversibility)</div>
+        $$X_{dest} = T_0 \cdot S_{gen}$$
+      </div>
+      <div class="formula-box teal">
+        <div class="formula-label">Second-Law Efficiency</div>
+        $$\eta_{II} = \frac{\text{Exergy recovered}}{\text{Exergy expended}} = \frac{\eta_{th}}{\eta_{th,rev}}$$
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 10 — PURE SUBSTANCES
+    ═══════════════════════════════════════════ -->
+    <section id="pure-substance">
+      <div class="section-title">
+        <div class="section-icon icon-blue">💧</div>
+        <h2>Pure Substances &amp; Phase Change</h2>
+      </div>
+
+      <h4>Quality of Two-Phase Mixture</h4>
+      <div class="formula-box">
+        <div class="formula-label">Quality (Dryness Fraction)</div>
+        $$x = \frac{m_{vapor}}{m_{total}} = \frac{m_g}{m_f + m_g} \quad (0 \leq x \leq 1)$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Any Property in Two-Phase Region</div>
+        $$y = y_f + x \cdot y_{fg} \quad \text{where } y_{fg} = y_g - y_f$$
+        <div class="formula-desc">Applies to: v, u, h, s</div>
+      </div>
+
+      <h4>Saturation Properties (Water at 100°C, 101.325 kPa)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Property</th><th>Saturated Liquid (f)</th><th>Saturated Vapor (g)</th><th>Difference (fg)</th></tr>
+          <tr><td>v (m³/kg)</td><td>0.001044</td><td>1.6720</td><td>1.6710</td></tr>
+          <tr><td>u (kJ/kg)</td><td>418.91</td><td>2506.1</td><td>2087.2</td></tr>
+          <tr><td>h (kJ/kg)</td><td>419.02</td><td>2675.6</td><td>2256.9</td></tr>
+          <tr><td>s (kJ/kg·K)</td><td>1.3069</td><td>7.3548</td><td>6.0480</td></tr>
+        </table>
+      </div>
+
+      <h4>Compressed Liquid Approximation</h4>
+      <div class="formula-box blue">
+        $$y \approx y_f \text{ at } T \quad \text{(compressed liquid ≈ sat. liquid at same T)}$$
+      </div>
+
+      <h4>Superheated Vapor</h4>
+      <div class="note">Superheated vapor: T > T<sub>sat</sub> at given P. Use superheated steam tables. Degree of superheat = T − T<sub>sat</sub>.</div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 11 — IDEAL & REAL GASES
+    ═══════════════════════════════════════════ -->
+    <section id="ideal-gas">
+      <div class="section-title">
+        <div class="section-icon icon-green">⚗️</div>
+        <h2>Ideal &amp; Real Gases</h2>
+      </div>
+
+      <h4>Ideal Gas Law</h4>
+      <div class="formula-box">
+        <div class="formula-label">Ideal Gas Equation of State</div>
+        $$Pv = RT \quad \Rightarrow \quad PV = mRT \quad \Rightarrow \quad PV = nR_u T$$
+        <div class="formula-desc">
+          R = specific gas constant (kJ/kg·K) &nbsp;|&nbsp;
+          R<sub>u</sub> = 8.314 kJ/kmol·K (universal gas constant)<br>
+          R = R<sub>u</sub> / M &nbsp; (M = molar mass, kg/kmol)
+        </div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Combined Gas Law</div>
+        $$\frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}$$
+      </div>
+
+      <h4>Compressibility Factor (Real Gas)</h4>
+      <div class="formula-box blue">
+        <div class="formula-label">Compressibility Factor</div>
+        $$Pv = ZRT \quad Z = \frac{Pv}{RT}$$
+        <div class="formula-desc">Z = 1 (ideal gas). Reduced properties: P<sub>r</sub> = P/P<sub>cr</sub>, T<sub>r</sub> = T/T<sub>cr</sub></div>
+      </div>
+
+      <h4>Van der Waals Equation</h4>
+      <div class="formula-box purple">
+        $$\left(P + \frac{a}{v^2}\right)(v - b) = RT$$
+        <div class="formula-desc">a = intermolecular attraction constant, b = volume correction constant</div>
+      </div>
+
+      <h4>Critical Point Constants (Selected Substances)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Substance</th><th>T<sub>cr</sub> (K)</th><th>P<sub>cr</sub> (MPa)</th><th>v<sub>cr</sub> (m³/kmol)</th></tr>
+          <tr><td>Water (H₂O)</td><td>647.1</td><td>22.06</td><td>0.0560</td></tr>
+          <tr><td>Air</td><td>132.5</td><td>3.77</td><td>0.0883</td></tr>
+          <tr><td>CO₂</td><td>304.2</td><td>7.39</td><td>0.0940</td></tr>
+          <tr><td>N₂</td><td>126.2</td><td>3.39</td><td>0.0899</td></tr>
+          <tr><td>O₂</td><td>154.8</td><td>5.08</td><td>0.0780</td></tr>
+          <tr><td>Refrigerant R-134a</td><td>374.3</td><td>4.06</td><td>0.1993</td></tr>
+        </table>
+      </div>
+
+      <h4>Molar Mass of Common Gases</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Gas</th><th>Formula</th><th>M (kg/kmol)</th><th>R (kJ/kg·K)</th></tr>
+          <tr><td>Air</td><td>—</td><td>28.97</td><td>0.2870</td></tr>
+          <tr><td>Nitrogen</td><td>N₂</td><td>28.01</td><td>0.2968</td></tr>
+          <tr><td>Oxygen</td><td>O₂</td><td>32.00</td><td>0.2598</td></tr>
+          <tr><td>Carbon Dioxide</td><td>CO₂</td><td>44.01</td><td>0.1889</td></tr>
+          <tr><td>Hydrogen</td><td>H₂</td><td>2.016</td><td>4.124</td></tr>
+          <tr><td>Steam</td><td>H₂O</td><td>18.02</td><td>0.4615</td></tr>
+          <tr><td>Carbon Monoxide</td><td>CO</td><td>28.01</td><td>0.2968</td></tr>
+          <tr><td>Methane</td><td>CH₄</td><td>16.04</td><td>0.5183</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 12 — GAS MIXTURES
+    ═══════════════════════════════════════════ -->
+    <section id="mixtures">
+      <div class="section-title">
+        <div class="section-icon icon-teal">🧪</div>
+        <h2>Gas Mixtures</h2>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Mole &amp; Mass Fractions</div>
+        $$y_i = \frac{N_i}{N_m}, \quad mf_i = \frac{m_i}{m_m} \quad \sum y_i = 1, \quad \sum mf_i = 1$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Apparent Molar Mass</div>
+        $$M_m = \sum y_i M_i = \frac{m_m}{N_m}$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Dalton's Law (Partial Pressures)</div>
+        $$P_m = \sum P_i \quad \text{where } P_i = y_i P_m$$
+      </div>
+      <div class="formula-box purple">
+        <div class="formula-label">Amagat's Law (Partial Volumes)</div>
+        $$V_m = \sum V_i \quad \text{where } V_i = y_i V_m$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Mixture Properties</div>
+        $$c_{v,m} = \sum mf_i \cdot c_{v,i}, \quad c_{p,m} = \sum mf_i \cdot c_{p,i}$$
+        $$R_m = \sum mf_i \cdot R_i = \frac{R_u}{M_m}$$
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 13 — CARNOT CYCLE
+    ═══════════════════════════════════════════ -->
+    <section id="carnot">
+      <div class="section-title">
+        <div class="section-icon icon-orange">♻️</div>
+        <h2>Carnot Cycle</h2>
+      </div>
+
+      <div class="cycle-steps">
+        <div class="cycle-step"><div class="cs-num">1→2</div><div class="cs-name">Isothermal Expansion</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">2→3</div><div class="cs-name">Adiabatic Expansion</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">3→4</div><div class="cs-name">Isothermal Compression</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">4→1</div><div class="cs-name">Adiabatic Compression</div></div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Carnot Efficiency</div>
+        $$\eta_{Carnot} = 1 - \frac{T_L}{T_H}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Work Output</div>
+        $$W_{net} = Q_H - Q_L = Q_H \left(1 - \frac{T_L}{T_H}\right)$$
+      </div>
+      <div class="note">The Carnot cycle is the most efficient possible cycle operating between two temperature reservoirs. It sets the upper limit on efficiency.</div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 14 — RANKINE CYCLE
+    ═══════════════════════════════════════════ -->
+    <section id="rankine">
+      <div class="section-title">
+        <div class="section-icon icon-blue">🏭</div>
+        <h2>Rankine Cycle (Steam Power Plants)</h2>
+      </div>
+
+      <div class="cycle-steps">
+        <div class="cycle-step"><div class="cs-num">1→2</div><div class="cs-name">Pump (Isentropic)</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">2→3</div><div class="cs-name">Boiler (Isobaric Heat Addition)</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">3→4</div><div class="cs-name">Turbine (Isentropic)</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">4→1</div><div class="cs-name">Condenser (Isobaric Heat Rejection)</div></div>
+      </div>
+
+      <h4>Key Formulas</h4>
+      <div class="formula-box">
+        <div class="formula-label">Pump Work (ideal)</div>
+        $$w_{pump} = v_1(P_2 - P_1) = h_2 - h_1$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Boiler Heat Input</div>
+        $$q_{in} = h_3 - h_2$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Turbine Work Output</div>
+        $$w_T = h_3 - h_4$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Condenser Heat Rejection</div>
+        $$q_{out} = h_4 - h_1$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Net Work &amp; Thermal Efficiency</div>
+        $$w_{net} = w_T - w_{pump} = q_{in} - q_{out}$$
+        $$\eta_{th} = \frac{w_{net}}{q_{in}} = 1 - \frac{q_{out}}{q_{in}}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Back Work Ratio</div>
+        $$BWR = \frac{w_{pump}}{w_T}$$
+      </div>
+
+      <h4>Rankine Cycle Improvements</h4>
+      <ul class="concept-list">
+        <li><strong>Reheat Rankine:</strong> Steam reheated between HP and LP turbines → reduces moisture, increases efficiency.</li>
+        <li><strong>Regenerative Rankine:</strong> Feedwater heater (open or closed) extracts steam to preheat feedwater → reduces boiler heat input, increases efficiency.</li>
+        <li><strong>Superheat:</strong> Superheating steam before turbine → increases work output and reduces moisture in turbine.</li>
+      </ul>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 15 — BRAYTON CYCLE
+    ═══════════════════════════════════════════ -->
+    <section id="brayton">
+      <div class="section-title">
+        <div class="section-icon icon-green">✈️</div>
+        <h2>Brayton Cycle (Gas Turbines / Jet Engines)</h2>
+      </div>
+
+      <div class="cycle-steps">
+        <div class="cycle-step"><div class="cs-num">1→2</div><div class="cs-name">Isentropic Compression</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">2→3</div><div class="cs-name">Isobaric Heat Addition (combustion)</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">3→4</div><div class="cs-name">Isentropic Expansion</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">4→1</div><div class="cs-name">Isobaric Heat Rejection</div></div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Compressor Work</div>
+        $$w_C = h_2 - h_1 = c_p(T_2 - T_1)$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Heat Addition</div>
+        $$q_{in} = h_3 - h_2 = c_p(T_3 - T_2)$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Turbine Work</div>
+        $$w_T = h_3 - h_4 = c_p(T_3 - T_4)$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Thermal Efficiency (Cold Air Standard)</div>
+        $$\eta_{th,Brayton} = 1 - \frac{1}{r_p^{(k-1)/k}}$$
+        <div class="formula-desc">r<sub>p</sub> = P₂/P₁ = pressure ratio</div>
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Temperature Ratio</div>
+        $$\frac{T_2}{T_1} = \left(\frac{P_2}{P_1}\right)^{\frac{k-1}{k}} = r_p^{\frac{k-1}{k}}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Back Work Ratio</div>
+        $$BWR = \frac{w_C}{w_T}$$
+      </div>
+      <div class="note">Brayton BWR is much larger than Rankine BWR (~40-80% vs ~1-2%), so compressor efficiency is critical.</div>
+
+      <h4>Brayton Cycle Improvements</h4>
+      <ul class="concept-list">
+        <li><strong>Regeneration:</strong> Exhaust heat preheats compressed air before combustion. Effectiveness: ε = (T₅ − T₂)/(T₄ − T₂)</li>
+        <li><strong>Intercooling:</strong> Multi-stage compression with cooling between stages → reduces compressor work.</li>
+        <li><strong>Reheating:</strong> Multi-stage expansion with reheating → increases turbine work.</li>
+      </ul>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 16 — OTTO CYCLE
+    ═══════════════════════════════════════════ -->
+    <section id="otto">
+      <div class="section-title">
+        <div class="section-icon icon-red">🚗</div>
+        <h2>Otto Cycle (Spark-Ignition / Petrol Engines)</h2>
+      </div>
+
+      <div class="cycle-steps">
+        <div class="cycle-step"><div class="cs-num">1→2</div><div class="cs-name">Isentropic Compression</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">2→3</div><div class="cs-name">Isochoric Heat Addition</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">3→4</div><div class="cs-name">Isentropic Expansion</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">4→1</div><div class="cs-name">Isochoric Heat Rejection</div></div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Compression Ratio</div>
+        $$r = \frac{V_1}{V_2} = \frac{V_{BDC}}{V_{TDC}}$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Thermal Efficiency</div>
+        $$\eta_{th,Otto} = 1 - \frac{1}{r^{k-1}}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Temperature Relations</div>
+        $$\frac{T_2}{T_1} = \left(\frac{V_1}{V_2}\right)^{k-1} = r^{k-1}, \quad \frac{T_3}{T_4} = \frac{T_2}{T_1}$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Net Work &amp; Heat</div>
+        $$q_{in} = c_v(T_3 - T_2), \quad q_{out} = c_v(T_4 - T_1)$$
+        $$w_{net} = q_{in} - q_{out}$$
+      </div>
+      <div class="note">Typical r = 8–12 for petrol engines. Higher r → higher efficiency but risk of knock/detonation.</div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 17 — DIESEL CYCLE
+    ═══════════════════════════════════════════ -->
+    <section id="diesel">
+      <div class="section-title">
+        <div class="section-icon icon-yellow">🚛</div>
+        <h2>Diesel Cycle (Compression-Ignition Engines)</h2>
+      </div>
+
+      <div class="cycle-steps">
+        <div class="cycle-step"><div class="cs-num">1→2</div><div class="cs-name">Isentropic Compression</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">2→3</div><div class="cs-name">Isobaric Heat Addition</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">3→4</div><div class="cs-name">Isentropic Expansion</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">4→1</div><div class="cs-name">Isochoric Heat Rejection</div></div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Compression Ratio &amp; Cutoff Ratio</div>
+        $$r = \frac{V_1}{V_2}, \quad r_c = \frac{V_3}{V_2} \text{ (cutoff ratio)}$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Thermal Efficiency</div>
+        $$\eta_{th,Diesel} = 1 - \frac{1}{r^{k-1}} \cdot \frac{r_c^k - 1}{k(r_c - 1)}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Heat Addition &amp; Rejection</div>
+        $$q_{in} = c_p(T_3 - T_2), \quad q_{out} = c_v(T_4 - T_1)$$
+      </div>
+      <div class="note">Diesel engines: r = 14–22 (higher than Otto). At same r, Otto is more efficient. But Diesel can use higher r without knock.</div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 18 — REFRIGERATION
+    ═══════════════════════════════════════════ -->
+    <section id="refrigeration">
+      <div class="section-title">
+        <div class="section-icon icon-teal">❄️</div>
+        <h2>Vapor-Compression Refrigeration Cycle</h2>
+      </div>
+
+      <div class="cycle-steps">
+        <div class="cycle-step"><div class="cs-num">1→2</div><div class="cs-name">Isentropic Compression</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">2→3</div><div class="cs-name">Isobaric Condensation</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">3→4</div><div class="cs-name">Throttling (h = const)</div></div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step"><div class="cs-num">4→1</div><div class="cs-name">Isobaric Evaporation</div></div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Refrigeration Capacity</div>
+        $$\dot{Q}_L = \dot{m}(h_1 - h_4)$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Compressor Work</div>
+        $$\dot{W}_{comp} = \dot{m}(h_2 - h_1)$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Heat Rejected (Condenser)</div>
+        $$\dot{Q}_H = \dot{m}(h_2 - h_3)$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">COP of Refrigerator</div>
+        $$COP_R = \frac{\dot{Q}_L}{\dot{W}_{comp}} = \frac{h_1 - h_4}{h_2 - h_1}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">COP of Heat Pump</div>
+        $$COP_{HP} = \frac{\dot{Q}_H}{\dot{W}_{comp}} = \frac{h_2 - h_3}{h_2 - h_1}$$
+      </div>
+      <div class="note">At state 3 (after condenser): saturated liquid, h₃ = h<sub>f</sub> at P<sub>cond</sub>.<br>Throttle: h₄ = h₃. State 1 (compressor inlet): saturated vapor or slightly superheated.</div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 19 — OTHER CYCLES
+    ═══════════════════════════════════════════ -->
+    <section id="other-cycles">
+      <div class="section-title">
+        <div class="section-icon icon-pink">🔃</div>
+        <h2>Other Thermodynamic Cycles</h2>
+      </div>
+
+      <h4>Dual Cycle (Mixed Cycle)</h4>
+      <div class="formula-box">
+        <div class="formula-label">Efficiency (combines Otto &amp; Diesel)</div>
+        $$\eta_{th,Dual} = 1 - \frac{1}{r^{k-1}} \cdot \frac{r_p r_c^k - 1}{(r_p - 1) + kr_p(r_c - 1)}$$
+        <div class="formula-desc">r<sub>p</sub> = P₃/P₂ (pressure ratio at const V), r<sub>c</sub> = V₄/V₃ (cutoff ratio)</div>
+      </div>
+
+      <h4>Stirling Cycle</h4>
+      <ul class="concept-list">
+        <li><strong>Process 1→2:</strong> Isothermal expansion (heat addition at T<sub>H</sub>)</li>
+        <li><strong>Process 2→3:</strong> Isochoric cooling (heat rejected to regenerator)</li>
+        <li><strong>Process 3→4:</strong> Isothermal compression (heat rejection at T<sub>L</sub>)</li>
+        <li><strong>Process 4→1:</strong> Isochoric heating (heat from regenerator)</li>
+      </ul>
+      <div class="formula-box blue">
+        $$\eta_{th,Stirling} = \eta_{Carnot} = 1 - \frac{T_L}{T_H} \quad \text{(with perfect regeneration)}$$
+      </div>
+
+      <h4>Ericsson Cycle</h4>
+      <ul class="concept-list">
+        <li><strong>Processes:</strong> Two isothermal + two isobaric processes (with regeneration)</li>
+      </ul>
+      <div class="formula-box purple">
+        $$\eta_{th,Ericsson} = \eta_{Carnot} = 1 - \frac{T_L}{T_H} \quad \text{(with perfect regeneration)}$$
+      </div>
+
+      <h4>Atkinson &amp; Miller Cycle</h4>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Atkinson Cycle</h3>
+          <p>Expansion stroke longer than compression stroke. Higher efficiency than Otto at part load. Used in hybrid vehicles (Toyota Prius).</p>
+        </div>
+        <div class="card">
+          <h3>Miller Cycle</h3>
+          <p>Variant of Atkinson cycle achieved by late intake valve closing. Reduces effective compression ratio while maintaining expansion ratio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 20 — PSYCHROMETRICS
+    ═══════════════════════════════════════════ -->
+    <section id="psychrometrics">
+      <div class="section-title">
+        <div class="section-icon icon-blue">🌤️</div>
+        <h2>Psychrometrics (Moist Air)</h2>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Specific Humidity (Humidity Ratio)</div>
+        $$\omega = \frac{m_v}{m_a} = 0.622 \frac{P_v}{P - P_v} \quad \text{(kg water/kg dry air)}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Relative Humidity</div>
+        $$\phi = \frac{P_v}{P_{sat}(T)} \quad (0 \leq \phi \leq 1)$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Enthalpy of Moist Air</div>
+        $$h = h_a + \omega h_v = c_{p,a}T + \omega(h_{fg,0} + c_{p,v}T)$$
+        $$h \approx 1.005T + \omega(2501 + 1.86T) \quad \text{kJ/kg dry air}$$
+      </div>
+      <div class="formula-box purple">
+        <div class="formula-label">Dew Point Temperature</div>
+        <p style="font-size:0.85rem;color:#c4b5fd;">Temperature at which moist air must be cooled at constant pressure until saturation (φ = 1). T<sub>dp</sub> = T<sub>sat</sub> at P<sub>v</sub>.</p>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Dry Bulb vs Wet Bulb</div>
+        $$\omega = \frac{c_{p,a}(T_{wb} - T_{db})}{h_{fg,wb}} + \omega_{wb}$$
+        <div class="formula-desc">T<sub>db</sub> = dry-bulb temp, T<sub>wb</sub> = wet-bulb temp</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 21 — COMBUSTION
+    ═══════════════════════════════════════════ -->
+    <section id="combustion">
+      <div class="section-title">
+        <div class="section-icon icon-red">🔥</div>
+        <h2>Combustion Thermodynamics</h2>
+      </div>
+
+      <h4>Stoichiometric Combustion Equations</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Fuel</th><th>Balanced Combustion Equation</th></tr>
+          <tr><td>Hydrogen (H₂)</td><td class="mono">H₂ + ½O₂ → H₂O</td></tr>
+          <tr><td>Carbon (C)</td><td class="mono">C + O₂ → CO₂</td></tr>
+          <tr><td>Methane (CH₄)</td><td class="mono">CH₄ + 2O₂ → CO₂ + 2H₂O</td></tr>
+          <tr><td>Propane (C₃H₈)</td><td class="mono">C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</td></tr>
+          <tr><td>Octane (C₈H₁₈)</td><td class="mono">C₈H₁₈ + 12.5O₂ → 8CO₂ + 9H₂O</td></tr>
+          <tr><td>General CₓHᵧ</td><td class="mono">CₓHᵧ + (x+y/4)O₂ → xCO₂ + (y/2)H₂O</td></tr>
+        </table>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Air-Fuel Ratio (AFR)</div>
+        $$AFR = \frac{m_{air}}{m_{fuel}} \quad \text{(theoretical air for stoichiometric)}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Percent Theoretical Air / Excess Air</div>
+        $$\%\text{Theoretical air} = \frac{m_{air,actual}}{m_{air,stoich}} \times 100\%$$
+        $$\%\text{Excess air} = \frac{m_{air,actual} - m_{air,stoich}}{m_{air,stoich}} \times 100\%$$
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Heating Values</div>
+        $$HHV = \text{Higher Heating Value (H}_2\text{O liquid in products)}$$
+        $$LHV = \text{Lower Heating Value (H}_2\text{O vapor in products)}$$
+        $$HHV = LHV + m_{H_2O} \cdot h_{fg}$$
+      </div>
+      <div class="formula-box purple">
+        <div class="formula-label">Adiabatic Flame Temperature</div>
+        $$H_{reactants}(T_1) = H_{products}(T_{af})$$
+        <div class="formula-desc">T<sub>af</sub> = maximum temperature if no heat loss to surroundings</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Enthalpy of Combustion (Heating Value)</div>
+        $$\Delta H_c = H_{products} - H_{reactants} < 0 \quad \text{(exothermic)}$$
+      </div>
+
+      <h4>Standard Enthalpies of Formation (Selected)</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Substance</th><th>Phase</th><th>h̄°<sub>f</sub> (kJ/kmol)</th></tr>
+          <tr><td>H₂O</td><td>Liquid</td><td>−285,830</td></tr>
+          <tr><td>H₂O</td><td>Vapor</td><td>−241,826</td></tr>
+          <tr><td>CO₂</td><td>Gas</td><td>−393,520</td></tr>
+          <tr><td>CO</td><td>Gas</td><td>−110,530</td></tr>
+          <tr><td>CH₄</td><td>Gas</td><td>−74,873</td></tr>
+          <tr><td>C₈H₁₈</td><td>Liquid</td><td>−249,910</td></tr>
+          <tr><td>O₂, N₂, H₂, C</td><td>—</td><td>0 (reference)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 22 — HEAT TRANSFER INTRO
+    ═══════════════════════════════════════════ -->
+    <section id="heat-transfer">
+      <div class="section-title">
+        <div class="section-icon icon-orange">🌡️</div>
+        <h2>Heat Transfer (Introduction)</h2>
+      </div>
+
+      <h4>Conduction — Fourier's Law</h4>
+      <div class="formula-box">
+        <div class="formula-label">Fourier's Law (1D)</div>
+        $$\dot{Q}_{cond} = -kA\frac{dT}{dx} = kA\frac{T_1 - T_2}{L}$$
+        <div class="formula-desc">k = thermal conductivity (W/m·K), A = area (m²), L = thickness (m)</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Thermal Resistance — Plane Wall</div>
+        $$R_{wall} = \frac{L}{kA}, \quad \dot{Q} = \frac{\Delta T}{R_{total}}$$
+      </div>
+      <div class="formula-box blue">
+        <div class="formula-label">Thermal Resistance — Cylinder</div>
+        $$R_{cyl} = \frac{\ln(r_2/r_1)}{2\pi k L}$$
+      </div>
+
+      <h4>Convection — Newton's Law of Cooling</h4>
+      <div class="formula-box green">
+        $$\dot{Q}_{conv} = hA(T_s - T_\infty)$$
+        <div class="formula-desc">h = convection heat transfer coefficient (W/m²·K)</div>
+      </div>
+      <div class="formula-box green">
+        <div class="formula-label">Convection Resistance</div>
+        $$R_{conv} = \frac{1}{hA}$$
+      </div>
+
+      <h4>Radiation — Stefan-Boltzmann Law</h4>
+      <div class="formula-box red">
+        $$\dot{Q}_{rad} = \varepsilon \sigma A (T_s^4 - T_{surr}^4)$$
+        <div class="formula-desc">ε = emissivity (0 to 1), σ = 5.67×10⁻⁸ W/m²·K⁴ (Stefan-Boltzmann), T in Kelvin</div>
+      </div>
+      <div class="formula-box red">
+        <div class="formula-label">Blackbody Emissive Power</div>
+        $$E_b = \sigma T^4$$
+      </div>
+
+      <h4>Overall Heat Transfer Coefficient</h4>
+      <div class="formula-box purple">
+        $$\dot{Q} = UA\Delta T_{overall}$$
+        $$\frac{1}{UA} = R_{total} = \sum R_i$$
+      </div>
+
+      <h4>Key Dimensionless Numbers</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Number</th><th>Symbol</th><th>Formula</th><th>Physical Meaning</th></tr>
+          <tr><td>Nusselt</td><td>Nu</td><td class="mono">Nu = hL/k</td><td>Convective vs conductive HT</td></tr>
+          <tr><td>Reynolds</td><td>Re</td><td class="mono">Re = ρVL/μ = VL/ν</td><td>Inertial vs viscous forces</td></tr>
+          <tr><td>Prandtl</td><td>Pr</td><td class="mono">Pr = ν/α = μcₚ/k</td><td>Momentum vs thermal diffusivity</td></tr>
+          <tr><td>Grashof</td><td>Gr</td><td class="mono">Gr = gβΔTL³/ν²</td><td>Buoyancy vs viscous forces</td></tr>
+          <tr><td>Biot</td><td>Bi</td><td class="mono">Bi = hL/k</td><td>Internal vs surface resistance</td></tr>
+          <tr><td>Fourier</td><td>Fo</td><td class="mono">Fo = αt/L²</td><td>Dimensionless time</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 23 — TABLES & CONSTANTS
+    ═══════════════════════════════════════════ -->
+    <section id="tables">
+      <div class="section-title">
+        <div class="section-icon icon-green">📋</div>
+        <h2>Key Constants &amp; Reference Values</h2>
+      </div>
+
+      <h4>Universal Constants</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Constant</th><th>Symbol</th><th>Value</th><th>Units</th></tr>
+          <tr><td>Universal Gas Constant</td><td>R<sub>u</sub></td><td>8.31446</td><td>kJ/kmol·K</td></tr>
+          <tr><td>Standard Gravity</td><td>g</td><td>9.80665</td><td>m/s²</td></tr>
+          <tr><td>Standard Atmosphere</td><td>P<sub>atm</sub></td><td>101.325</td><td>kPa</td></tr>
+          <tr><td>Stefan-Boltzmann</td><td>σ</td><td>5.6704×10⁻⁸</td><td>W/m²·K⁴</td></tr>
+          <tr><td>Avogadro's Number</td><td>N<sub>A</sub></td><td>6.022×10²³</td><td>mol⁻¹</td></tr>
+          <tr><td>Boltzmann Constant</td><td>k<sub>B</sub></td><td>1.381×10⁻²³</td><td>J/K</td></tr>
+        </table>
+      </div>
+
+      <h4>Unit Conversions</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>From</th><th>To</th><th>Multiply by</th></tr>
+          <tr><td>1 kJ</td><td>Btu</td><td>0.9478</td></tr>
+          <tr><td>1 kW</td><td>hp</td><td>1.341</td></tr>
+          <tr><td>1 bar</td><td>kPa</td><td>100</td></tr>
+          <tr><td>1 atm</td><td>kPa</td><td>101.325</td></tr>
+          <tr><td>1 psi</td><td>kPa</td><td>6.895</td></tr>
+          <tr><td>1 cal</td><td>J</td><td>4.184</td></tr>
+          <tr><td>1 Btu</td><td>kJ</td><td>1.0551</td></tr>
+          <tr><td>1 ton (refrigeration)</td><td>kW</td><td>3.517</td></tr>
+        </table>
+      </div>
+
+      <h4>Thermal Conductivity of Common Materials</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Material</th><th>k (W/m·K) at ~25°C</th></tr>
+          <tr><td>Copper</td><td>401</td></tr>
+          <tr><td>Aluminum</td><td>237</td></tr>
+          <tr><td>Steel (carbon)</td><td>50</td></tr>
+          <tr><td>Cast Iron</td><td>55</td></tr>
+          <tr><td>Stainless Steel</td><td>14</td></tr>
+          <tr><td>Glass</td><td>1.0</td></tr>
+          <tr><td>Brick</td><td>0.72</td></tr>
+          <tr><td>Water</td><td>0.61</td></tr>
+          <tr><td>Air</td><td>0.026</td></tr>
+          <tr><td>Fiberglass insulation</td><td>0.04</td></tr>
+          <tr><td>Foam insulation</td><td>0.03</td></tr>
+        </table>
+      </div>
+
+      <h4>Summary: Efficiency Comparison of Cycles</h4>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Cycle</th><th>Type</th><th>Efficiency Formula</th><th>Typical η</th></tr>
+          <tr><td>Carnot</td><td>Ideal</td><td class="mono">η = 1 − T_L/T_H</td><td>Max possible</td></tr>
+          <tr><td>Otto</td><td>SI Engine</td><td class="mono">η = 1 − 1/rᵏ⁻¹</td><td>25–35%</td></tr>
+          <tr><td>Diesel</td><td>CI Engine</td><td class="mono">η = 1 − (1/rᵏ⁻¹)·(r_c^k−1)/(k(r_c−1))</td><td>35–45%</td></tr>
+          <tr><td>Brayton</td><td>Gas Turbine</td><td class="mono">η = 1 − 1/r_p^((k-1)/k)</td><td>25–40%</td></tr>
+          <tr><td>Rankine</td><td>Steam Power</td><td class="mono">η = w_net/q_in</td><td>30–45%</td></tr>
+          <tr><td>Combined Cycle</td><td>Gas+Steam</td><td class="mono">η = 1 − (1−η_B)(1−η_R)</td><td>55–60%</td></tr>
+        </table>
+      </div>
+
+      <div class="note" style="margin-top:20px;">
+        <strong>Study Tip:</strong> Always draw the T-s and P-v diagrams for each cycle. They reveal immediately which processes are constant-pressure, constant-volume, isentropic, or isothermal — and show directly the enclosed area = net work.
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ══════════ SCROLL TOP ══════════ -->
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+  // Active sidebar link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('#sidebar nav a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Show/hide scroll top
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop.style.display = window.scrollY > 300 ? 'flex' : 'none';
+  });
+  toTop.style.display = 'none';
+</script>
+</body>
+</html>
